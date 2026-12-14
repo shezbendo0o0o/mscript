@@ -72,8 +72,8 @@ jobs:
           # Prepend changelog
           p = Path("Changelog")
           old_changelog = p.read_text(errors="ignore") if p.exists() else ""
-          entry = f"""{{new}} - {{date.today()}}
-          - Auto release after change: {{commit_msg}}
+          entry = f"""{new} - {date.today()}
+          - Auto release after change: {commit_msg}
 
           """
           p.write_text(entry + old_changelog)
