@@ -2327,6 +2327,7 @@ check_wlans
     printf "%b  %-9s%b %s\n" "$YS" "20)" "$CE" "Bruteforce login"
     printf "%b  %-9s%b %s\n" "$YS" "21)" "$CE" "Sqlmap automated"
     printf "%b  %-9s%b %s\n" "$YS" "22)" "$CE" "Show bandwidth"
+    printf "%b  %-9s%b %s\n" "$YS" "23)" "$CE" "Swaks email sender"
     echo
 
     echo -e "$YS━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━$CE"
@@ -5240,107 +5241,101 @@ function wifi_tools
 	else
 		echo -e ""$RS"14"$CE") "$RS"The Eye"$CE"               Detects ARP poisoning DNS spoofing etc..."
 	fi
-	if [ -x /home/moupi/MOUD/moud ]
-	then
-	   printf "%b%2s%b) %-22s%s\n" "$YS" "15" "$CE" "xerxes" "The most powerful DoS tool(CAUTION)"
-	else
-	   printf "%b%2s%b) %b%-22s%b%s\n" "$RS" "15" "$CE" "$RS" "xerxes" "$CE" "The most powerful DoS tool(CAUTION)"
-	fi
 	if command -v ktf.console >/dev/null 2>&1 && [[ -d /usr/share/KatanaFramework ]]
 	then
-		echo -e ""$YS"16"$CE") Katana Framework      Many penetration testing features"
+		echo -e ""$YS"15"$CE") Katana Framework      Many penetration testing features"
 	else
-		echo -e ""$RS"16"$CE") "$RS"Katana Framework"$CE"      Many penetration testing features"
+		echo -e ""$RS"15"$CE") "$RS"Katana Framework"$CE"      Many penetration testing features"
 	fi
 	if [[ -d /root/airgeddon ]]
 	then
-		echo -e ""$YS"17"$CE") Airgeddon             Audit wireless networks."
+		echo -e ""$YS"16"$CE") Airgeddon             Audit wireless networks."
 	else
-		echo -e ""$RS"17"$CE") "$RS"Airgeddon"$CE"             Audit wireless networks."
+		echo -e ""$RS"16"$CE") "$RS"Airgeddon"$CE"             Audit wireless networks."
 	fi
 	if [[ -f /usr/bin/websploit ]]
 	then
-		echo -e ""$YS"18"$CE") Websploit             Advanced MITM framework"
+		echo -e ""$YS"17"$CE") Websploit             Advanced MITM framework"
 	else
-		echo -e ""$RS"18"$CE") "$RS"Websploit"$CE"             Advanced MITM framework"
+		echo -e ""$RS"17"$CE") "$RS"Websploit"$CE"             Advanced MITM framework"
 	fi
 	if [[ -d /etc/openvas ]]
 	then
-		echo -e ""$YS"19"$CE") Openvas               Vulnerability scanner LAN"
+		echo -e ""$YS"18"$CE") Openvas               Vulnerability scanner LAN"
 	else
-		echo -e ""$RS"19"$CE") "$RS"Openvas"$CE"               Vulnerability scanner LAN"
+		echo -e ""$RS"18"$CE") "$RS"Openvas"$CE"               Vulnerability scanner LAN"
 	fi
 	if [[ -f /usr/bin/ipscan ]]
 	then
-		echo -e ""$YS"20"$CE") Angry IP Scanner      IP Scanner"
+		echo -e ""$YS"19"$CE") Angry IP Scanner      IP Scanner"
 	else
-		echo -e ""$RS"20"$CE") "$RS"Angry IP Scanner"$CE"      IP Scanner"
+		echo -e ""$RS"19"$CE") "$RS"Angry IP Scanner"$CE"      IP Scanner"
 	fi
 	if [[ -d /root/routersploit ]]
 	then
-		echo -e ""$YS"21"$CE") Routersploit          Find/exploit router vulnerabilities"
+		echo -e ""$YS"20"$CE") Routersploit          Find/exploit router vulnerabilities"
 	else
-		echo -e ""$RS"21"$CE") "$RS"Routersploit"$CE"          Find/exploit router vulnerabilities"
+		echo -e ""$RS"20"$CE") "$RS"Routersploit"$CE"          Find/exploit router vulnerabilities"
 	fi
 	if [[ -d /opt/nWatch ]]
 	then
-		echo -e ""$YS"22"$CE") nWatch                IP scanner/OS detection"
+		echo -e ""$YS"21"$CE") nWatch                IP scanner/OS detection"
 	else
-		echo -e ""$RS"22"$CE") "$RS"nWatch"$CE"                IP scanner/OS detection"
+		echo -e ""$RS"21"$CE") "$RS"nWatch"$CE"                IP scanner/OS detection"
 	fi
 	if [[ -d /root/eternal_scanner ]]
 	then
-		echo -e ""$YS"23"$CE") Eternal scanner       Scans hosts for eternalblue vulnerabilities"
+		echo -e ""$YS"22"$CE") Eternal scanner       Scans hosts for eternalblue vulnerabilities"
 	else
-		echo -e ""$RS"23"$CE") "$RS"Eternal scanner"$CE"       Scans hosts for eternalblue vulnerabilities"
+		echo -e ""$RS"22"$CE") "$RS"Eternal scanner"$CE"       Scans hosts for eternalblue vulnerabilities"
 	fi
 	if [[ -d /root/eaphammer ]]
 	then
-		echo -e ""$YS"24"$CE") Eaphammer             Evil twin attacks against WPA2-Enterprise networks"
+		echo -e ""$YS"23"$CE") Eaphammer             Evil twin attacks against WPA2-Enterprise networks"
 	else
-		echo -e ""$RS"24"$CE") "$RS"Eaphammer"$CE"             Evil twin attacks against WPA2-Enterprise networks"
+		echo -e ""$RS"23"$CE") "$RS"Eaphammer"$CE"             Evil twin attacks against WPA2-Enterprise networks"
 	fi
 	if [[ -d /root/VMR ]]
 	then
-		echo -e ""$YS"25"$CE") VMR                   Best WPS cracker, mdk3-v6"
+		echo -e ""$YS"24"$CE") VMR                   Best WPS cracker, mdk3-v6"
 	else
-		echo -e ""$RS"25"$CE") "$RS"VMR"$CE"                   Best WPS cracker, mdk3-v6"
+		echo -e ""$RS"24"$CE") "$RS"VMR"$CE"                   Best WPS cracker, mdk3-v6"
 	fi
 	if [[ -d /root/netattack2 ]]
 	then
-		echo -e ""$YS"26"$CE") Netattack3            Advanced network scan and attack script"
+		echo -e ""$YS"25"$CE") Netattack3            Advanced network scan and attack script"
 	else
-		echo -e ""$RS"26"$CE") "$RS"Netattack2"$CE"            Advanced network scan and attack script"
+		echo -e ""$RS"25"$CE") "$RS"Netattack2"$CE"            Advanced network scan and attack script"
 	fi
 	if [[ -f /usr/bin/wifi-pumpkin ]]
 	then
-		echo -e ""$YS"27"$CE") Wifi-Pumpkin          Framework for Rogue Wi-Fi Access Point Attack"
+		echo -e ""$YS"26"$CE") Wifi-Pumpkin          Framework for Rogue Wi-Fi Access Point Attack"
 	else
-		echo -e ""$RS"27"$CE") "$RS"Wifi-Pumpkin"$CE"          Framework for Rogue Wi-Fi Access Point Attack"
+		echo -e ""$RS"26"$CE") "$RS"Wifi-Pumpkin"$CE"          Framework for Rogue Wi-Fi Access Point Attack"
 	fi
 	if [[ -d /root/Gloom-Framework ]]
 	then
-		echo -e ""$YS"28"$CE") Gloom                 Penetration Testing Framework"
+		echo -e ""$YS"27"$CE") Gloom                 Penetration Testing Framework"
 	else
-		echo -e ""$RS"28"$CE") "$RS"Gloom"$CE"                 Penetration Testing Framework"
+		echo -e ""$RS"27"$CE") "$RS"Gloom"$CE"                 Penetration Testing Framework"
 	fi
 	if [[ -f /usr/bin/sechub ]]
 	then
-		echo -e ""$YS"29"$CE") secHub                Security/Hacking Kit"
+		echo -e ""$YS"28"$CE") secHub                Security/Hacking Kit"
 	else
-		echo -e ""$RS"29"$CE") "$RS"secHub"$CE"                Security/Hacking Kit"
+		echo -e ""$RS"28"$CE") "$RS"secHub"$CE"                Security/Hacking Kit"
 	fi
 	if [[ -d /root/SocialFish ]]
 	then
-		echo -e ""$YS"30"$CE") SocialFish            Ultimate phishing tool with Ngrok integrated"
+		echo -e ""$YS"29"$CE") SocialFish            Ultimate phishing tool with Ngrok integrated"
 	else
-		echo -e ""$RS"30"$CE") "$RS"SocialFish"$CE"            Ultimate phishing tool with Ngrok integrated"
+		echo -e ""$RS"29"$CE") "$RS"SocialFish"$CE"            Ultimate phishing tool with Ngrok integrated"
 	fi
 	if [[ -d /root/HT-WPS-Breaker ]]
 	then
-		printf "%b%2s%b) %-22s%s\n" "$YS" "31" "$CE" "HT-WPS-Breaker" "High Touch WPS Breaker"
+		printf "%b%2s%b) %-22s%s\n" "$YS" "30" "$CE" "HT-WPS-Breaker" "High Touch WPS Breaker"
 	else
-		printf "%b%2s%b) %b%-22s%b%s\n" "$RS" "31" "$CE" "$RS" "HT-WPS-Breaker" "$CE" "High Touch WPS Breaker"
+		printf "%b%2s%b) %b%-22s%b%s\n" "$RS" "30" "$CE" "$RS" "HT-WPS-Breaker" "$CE" "High Touch WPS Breaker"
 	fi
 	echo -e ""$YS" b"$CE") Go back"
 	echo -e ""$YS"00"$CE") Main menu"
@@ -5605,16 +5600,6 @@ function wifi_tools
 		fi
 	elif [[ "$APPP" = "15" ]]
 	then
-		clear
-		echo -e "[1;36m=== XERXES Tool Launcher ===[0m"
-		read -p "Enter website/IP: " target
-		read -p "Enter port: " port
-		echo -e "[1;32mRunning Xerxes: ./moud $target $port[0m"
-		cd /home/moupi/MOUD && ./moud "$target" "$port"
-		echo ""
-		read -p "Press [Enter] to return to menu..."
-	elif [[ "$APPP" = "16" ]]
-	then
 		if command -v ktf.console >/dev/null 2>&1 && [[ -d "/usr/share/KatanaFramework" ]]
 		then
 			ktf.console
@@ -5628,7 +5613,7 @@ function wifi_tools
 				continue
 			fi
 		fi
-        elif [[ "$APPP" = "17" ]]
+        elif [[ "$APPP" = "16" ]]
         then
                 clear
                 echo -e "\033[1;36mLaunching Airgeddon\033[0m"
@@ -5653,7 +5638,7 @@ function wifi_tools
                 echo -e "Press any key to continue"
                 read -n 1
                 continue
-	elif [[ "$APPP" = "18" ]]
+	elif [[ "$APPP" = "17" ]]
 	then
 		if [[ -d "/usr/share/websploit" ]]
 		then
@@ -5668,7 +5653,7 @@ function wifi_tools
 				continue
 			fi
 		fi
-	elif [[ "$APPP" = "19" ]]
+	elif [[ "$APPP" = "18" ]]
 	then
 		if [[ -d /etc/openvas ]]
 		then
@@ -5694,7 +5679,7 @@ function wifi_tools
 				continue
 			fi
 		fi
-	elif [[ "$APPP" = "20" ]]
+	elif [[ "$APPP" = "19" ]]
 	then
 		if [[ -d "/usr/lib/ipscan" ]]
 		then
@@ -5709,7 +5694,7 @@ function wifi_tools
 				continue
 			fi
 		fi
-	elif [[ "$APPP" = "21" ]]
+	elif [[ "$APPP" = "20" ]]
 	then
 		if [[ -d "/root/routersploit" ]]
 		then
@@ -5726,7 +5711,7 @@ function wifi_tools
 				continue
 			fi
 		fi
-	elif [[ "$APPP" = "22" ]]
+	elif [[ "$APPP" = "21" ]]
 	then
 		if [[ -d "/opt/nWatch" ]]
 		then
@@ -5743,7 +5728,7 @@ function wifi_tools
 				continue
 			fi
 		fi
-	elif [[ "$APPP" = "23" ]]
+	elif [[ "$APPP" = "22" ]]
 	then
 		if [[ -d "/root/eternal_scanner" ]]
 		then
@@ -5760,7 +5745,7 @@ function wifi_tools
 				continue
 			fi
 		fi
-	elif [[ "$APPP" = "24" ]]
+	elif [[ "$APPP" = "23" ]]
 	then
 		if [[ -d "/root/eaphammer" ]]
 		then
@@ -5776,7 +5761,7 @@ function wifi_tools
 			fi
 		fi
 		cd
-	elif [[ "$APPP" = "25" ]]
+	elif [[ "$APPP" = "24" ]]
 	then
 		if [[ -d "/root/VMR" ]]
 		then
@@ -5793,7 +5778,7 @@ function wifi_tools
 			fi
 		fi
 		cd
-	elif [[ "$APPP" = "26" ]]
+	elif [[ "$APPP" = "25" ]]
 	then
 		if [[ -d "/root/netattack2" ]]
 		then
@@ -5810,7 +5795,7 @@ function wifi_tools
 			fi
 		fi
 		cd
-	elif [[ "$APPP" = "27" ]]
+	elif [[ "$APPP" = "26" ]]
 	then
 		if [[ -f "/usr/bin/wifi-pumpkin" ]]
 		then
@@ -5826,7 +5811,7 @@ function wifi_tools
 			fi
 		fi
 		cd
-	elif [[ "$APPP" = "28" ]]
+	elif [[ "$APPP" = "27" ]]
 	then
 		if [[ -d "/root/Gloom-Framework" ]]
 		then
@@ -5843,7 +5828,7 @@ function wifi_tools
 			fi
 		fi
 		cd
-	elif [[ "$APPP" = "29" ]]
+	elif [[ "$APPP" = "28" ]]
 	then
 		if [[ -f "/usr/bin/sechub" ]]
 		then
@@ -5859,7 +5844,7 @@ function wifi_tools
 			fi
 		fi
 		cd
-	elif [[ "$APPP" = "30" ]]
+	elif [[ "$APPP" = "29" ]]
 	then
 		if [[ -d "/root/SocialFish" ]]
 		then
@@ -5876,7 +5861,7 @@ function wifi_tools
 			fi
 		fi
 		cd
-	elif [[ "$APPP" = "31" ]]
+	elif [[ "$APPP" = "30" ]]
 	then
 		if [[ -d "/root/HT-WPS-Breaker" ]]
 		then
@@ -5989,6 +5974,297 @@ function wifi_tools
 
 
 # ===================== DROIDHUNTER =====================
+
+
+# BEGIN APK2URL MSCRIPT
+
+function install_apk2url
+{
+    clear
+
+    echo "=================================================="
+    echo "              INSTALL APK2URL"
+    echo "=================================================="
+    echo
+
+    apt-get update || true
+
+    if ! DEBIAN_FRONTEND=noninteractive \
+        apt-get install -y git apktool jadx
+    then
+        echo
+        echo "[-] Failed to install apk2url dependencies."
+        read -r -p "Press Enter to return..."
+        return 1
+    fi
+
+    if [[ -d /opt/apk2url/.git ]]
+    then
+        echo "[*] Updating apk2url..."
+
+        git -C /opt/apk2url fetch --prune origin || {
+            echo "[-] Could not download apk2url updates."
+            read -r -p "Press Enter to return..."
+            return 1
+        }
+
+        branch="$(
+            git -C /opt/apk2url \
+                symbolic-ref --short HEAD 2>/dev/null ||
+            true
+        )"
+
+        if [[ -n "$branch" ]] &&
+           git -C /opt/apk2url \
+               show-ref --verify --quiet \
+               "refs/remotes/origin/$branch"
+        then
+            git -C /opt/apk2url \
+                reset --hard "origin/$branch"
+        else
+            default_ref="$(
+                git -C /opt/apk2url \
+                    symbolic-ref \
+                    refs/remotes/origin/HEAD 2>/dev/null ||
+                true
+            )"
+
+            default_branch="${default_ref##*/}"
+
+            if [[ -n "$default_branch" ]]; then
+                git -C /opt/apk2url \
+                    reset --hard "origin/$default_branch"
+            else
+                git -C /opt/apk2url pull --ff-only
+            fi
+        fi
+    else
+        echo "[*] Downloading apk2url..."
+
+        rm -rf /opt/apk2url
+
+        git clone \
+            https://github.com/n0mi1k/apk2url \
+            /opt/apk2url || {
+                echo "[-] Could not clone apk2url."
+                read -r -p "Press Enter to return..."
+                return 1
+            }
+    fi
+
+    if [[ ! -f /opt/apk2url/apk2url.sh ]]
+    then
+        echo "[-] apk2url.sh was not found."
+        read -r -p "Press Enter to return..."
+        return 1
+    fi
+
+    chmod 755 /opt/apk2url/apk2url.sh
+
+    cat > /usr/local/bin/apk2url <<'APK2URL_WRAPPER'
+#!/usr/bin/env bash
+
+SCRIPT="/opt/apk2url/apk2url.sh"
+
+if [[ ! -x "$SCRIPT" ]]
+then
+    echo "apk2url is not installed correctly."
+    echo "Missing: $SCRIPT"
+    exit 1
+fi
+
+exec "$SCRIPT" "$@"
+APK2URL_WRAPPER
+
+    chmod 755 /usr/local/bin/apk2url
+
+    echo
+    echo "[+] apk2url installed successfully."
+    echo "[+] Location: /opt/apk2url"
+    echo
+
+    read -r -p "Press Enter to return..."
+}
+
+
+function run_apk2url
+{
+    clear
+
+    if [[ ! -x /opt/apk2url/apk2url.sh ]] ||
+       [[ ! -x /usr/local/bin/apk2url ]]
+    then
+        echo "apk2url is not installed."
+        echo
+
+        read -r -p "Install apk2url now? [y/N]: " answer
+
+        case "$answer" in
+            y|Y|yes|YES|Yes)
+                install_apk2url
+                ;;
+
+            *)
+                return 0
+                ;;
+        esac
+    fi
+
+    if [[ ! -x /opt/apk2url/apk2url.sh ]]
+    then
+        return 1
+    fi
+
+    clear
+
+    echo "=================================================="
+    echo "                    APK2URL"
+    echo "=================================================="
+    echo
+    echo "Extract URLs, domains and IP endpoints from APKs."
+    echo
+    echo "Use only APK files you own or are authorised"
+    echo "to analyse."
+    echo
+
+    local run_user
+    local run_home
+    local input
+    local apk_path
+    local results
+    local logging
+    local status
+
+    run_user="${SUDO_USER:-root}"
+
+    if ! id "$run_user" >/dev/null 2>&1
+    then
+        run_user="root"
+    fi
+
+    run_home="$(
+        getent passwd "$run_user" |
+        cut -d: -f6
+    )"
+
+    if [[ -z "$run_home" ]]
+    then
+        run_home="/root"
+    fi
+
+    echo "Example APK:"
+    echo "  ${run_home}/Downloads/application.apk"
+    echo
+    echo "Example APK directory:"
+    echo "  ${run_home}/Downloads/apks"
+    echo
+
+    read -e -r -p "APK file or directory: " input
+
+    if [[ -z "$input" ]]
+    then
+        echo "[-] No path entered."
+        sleep 2
+        return 1
+    fi
+
+    case "$input" in
+        "~")
+            input="$run_home"
+            ;;
+
+        "~/"*)
+            input="$run_home/${input#~/}"
+            ;;
+    esac
+
+    if [[ "$input" != /* ]]
+    then
+        input="$run_home/$input"
+    fi
+
+    apk_path="$(realpath -m "$input")"
+
+    if [[ ! -e "$apk_path" ]]
+    then
+        echo
+        echo "[-] Path not found:"
+        echo "$apk_path"
+        echo
+        read -r -p "Press Enter to return..."
+        return 1
+    fi
+
+    if [[ -f "$apk_path" ]] &&
+       [[ "${apk_path,,}" != *.apk ]]
+    then
+        echo
+        echo "[-] The selected file is not an APK."
+        echo
+        read -r -p "Press Enter to return..."
+        return 1
+    fi
+
+    if [[ "$apk_path" == *" "* ]]
+    then
+        echo
+        echo "[-] Please use a path without spaces."
+        echo
+        read -r -p "Press Enter to return..."
+        return 1
+    fi
+
+    read -r -p \
+        "Include source filenames in the output? [y/N]: " \
+        logging
+
+    results="$run_home/apk2url-results/$(date +%Y%m%d-%H%M%S)"
+
+    mkdir -p "$results"
+
+    echo
+    echo "[+] Input:   $apk_path"
+    echo "[+] Results: $results"
+    echo
+
+    cd "$results" || return 1
+
+    case "$logging" in
+        y|Y|yes|YES|Yes)
+            /usr/local/bin/apk2url "$apk_path" log
+            status="$?"
+            ;;
+
+        *)
+            /usr/local/bin/apk2url "$apk_path"
+            status="$?"
+            ;;
+    esac
+
+    if [[ "$run_user" != "root" ]]
+    then
+        chown -R "$run_user:$run_user" \
+            "$run_home/apk2url-results" \
+            2>/dev/null || true
+    fi
+
+    echo
+
+    if [[ "$status" -eq 0 ]]
+    then
+        echo "[+] apk2url completed successfully."
+    else
+        echo "[-] apk2url exited with status $status."
+    fi
+
+    echo "[+] Results: $results"
+    echo
+
+    read -r -p "Press Enter to return..."
+}
+
+# END APK2URL MSCRIPT
+
 
 function install_droidhunter
 {
@@ -6460,7 +6736,8 @@ function remote_access
 	if [[ -d /root/Enigma ]]
 	then
 		echo -e ""$YS"31"$CE") Enigma                Multiplatform payload dropper"
-		echo -e ""$YS"32"$CE") DroidHunter           Android security assessment and APK analysis"
+		echo -e ""$YS"32"$CE") apk2url               Extract URLs and IP endpoints from APK files"
+		echo -e ""$YS"33"$CE") DroidHunter           Android security assessment and APK analysis"
 	else
 		echo -e ""$RS"31"$CE") "$RS"Enigma"$CE"                 Multiplatform payload dropper"
 	fi
@@ -7534,6 +7811,9 @@ function remote_access
 		fi
 	elif [[ "$KEYLOG" = "32" ]]
 	then
+		run_apk2url
+	elif [[ "$KEYLOG" = "33" ]]
+	then
 		run_droidhunter
 	elif [[ "$KEYLOG" = "00" ]]
 	then
@@ -7879,6 +8159,22 @@ function information_gathering
 		else
 			printf "%b%2s%b) %b%-20s%b%s\n" "$RS" "14" "$CE" "$RS" "CB-EmailHunter" "$CE" "Email OSINT and breach intelligence"
 		fi
+			# BEGIN ZEROOSINTX INFORMATION MENU
+			if [[ -x "/usr/local/bin/mscript-zeroosintx" && -x "/opt/ZeroOsintX/venv/bin/python" ]]
+			then
+			        printf "%b%2s%b) %-20s%s\n" "$YS" "15" "$CE" "ZeroOsintX" "Professional OSINT & Recon framework"
+			else
+			        printf "%b%2s%b) %b%-20s%b%s\n" "$RS" "15" "$CE" "$RS" "ZeroOsintX" "$CE" "Professional OSINT & Recon framework"
+			fi
+			# END ZEROOSINTX INFORMATION MENU
+                        # BEGIN L0P4MAP INFORMATION MENU
+                        if [[ -x "/opt/L0p4Map/L0p4Map.sh" ]]
+                        then
+                                printf "%b%2s%b) %-20s%s\n" "$YS" "16" "$CE" "L0p4Map" "Network mapping and monitoring"
+                        else
+                                printf "%b%2s%b) %b%-20s%b%s\n" "$RS" "16" "$CE" "$RS" "L0p4Map" "$CE" "Network mapping and monitoring"
+                        fi
+                        # END L0P4MAP INFORMATION MENU
 		echo -e ""$YS" b"$CE") Go back"
 		echo -e ""$YS"00"$CE") Main menu"
 		echo -e "Choose: "
@@ -8099,6 +8395,48 @@ function information_gathering
                 fi
 
 
+
+                if [[ "$INFOG" = 16 ]]
+                then
+                        clear
+                        echo -e "\033[1;36mL0p4Map\033[0m"
+                        echo -e "\033[1;33mNetwork mapping and monitoring tool.\033[0m"
+                        echo
+
+                        if [[ -x "/opt/L0p4Map/L0p4Map.sh" ]]
+                        then
+                                REAL_USER="${SUDO_USER:-$(id -un)}"
+                                REAL_HOME="$(getent passwd "$REAL_USER" | cut -d: -f6)"
+                                REAL_XAUTHORITY="${XAUTHORITY:-$REAL_HOME/.Xauthority}"
+                                REAL_DISPLAY="${DISPLAY:-:0}"
+
+                                if [[ "$REAL_USER" != "root" ]]
+                                then
+                                        sudo -u "$REAL_USER" env \
+                                                DISPLAY="$REAL_DISPLAY" \
+                                                XAUTHORITY="$REAL_XAUTHORITY" \
+                                                xhost +SI:localuser:root >/dev/null 2>&1 || true
+                                fi
+
+                                env \
+                                        DISPLAY="$REAL_DISPLAY" \
+                                        XAUTHORITY="$REAL_XAUTHORITY" \
+                                        QT_X11_NO_MITSHM=1 \
+                                        LIBGL_ALWAYS_SOFTWARE=1 \
+                                        QT_QUICK_BACKEND=software \
+                                        QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu --disable-gpu-compositing" \
+                                        "/opt/L0p4Map/L0p4Map.sh"
+                        else
+                                echo -e "\033[1;31m[!] L0p4Map is not installed.\033[0m"
+                                echo "Install it in /opt/L0p4Map, then select option 16 again."
+                        fi
+
+                        echo
+                        echo "Press any key to continue"
+                        read -r -n 1 -s
+                        echo
+                        continue
+                fi
 
 		if [[ "$INFOG" = 1 ]]
 		then
@@ -8379,6 +8717,11 @@ function information_gathering
 		elif [[ "$INFOG" = "14" ]]
 		then
 			run_cb_emailhunter
+		# BEGIN ZEROOSINTX INFORMATION HANDLER
+		elif [[ "$INFOG" = "15" ]]
+		then
+		        /usr/local/bin/mscript-zeroosintx
+		# END ZEROOSINTX INFORMATION HANDLER
 		elif [[ "$INFOG" = 00 ]]
 		then
 			exec bash $0
@@ -8446,6 +8789,12 @@ function website_tools
 		else
 			echo -e ""$RS" 8"$CE") "$RS"InstaBurst"$CE"             A faster way to brute force Instagram"
 		fi
+		if [[ -x /usr/bin/burpsuitepro ]]
+		then
+		        echo -e ""$YS" 9"$CE") BurpSuitePro          Web application security testing platform"
+		else
+		        echo -e ""$RS" 9"$CE") "$RS"BurpSuitePro"$CE"          Web application security testing platform"
+		fi
 		if [[ -d /root/datasploit ]]
 		then
 			echo -e ""$YS"10"$CE") Datasploit            Recon on Companies, People, Phone, Bitcoin..."
@@ -8458,11 +8807,33 @@ function website_tools
 		else
 			echo -e ""$RS"11"$CE") "$RS"SiteBroker"$CE"            Utility to penetrate and test websites"
 		fi
+		# BEGIN XERXES WEBSITE MENU
+		if [[ -x /home/moupi/MOUD/moud ]]
+		then
+		        printf "%b%2s%b) %-22s%s\n" "$YS" "12" "$CE" "xerxes" "The most powerful DoS tool(CAUTION)"
+		else
+		        printf "%b%2s%b) %b%-22s%b%s\n" "$RS" "12" "$CE" "$RS" "xerxes" "$CE" "The most powerful DoS tool(CAUTION)"
+		fi
+		# END XERXES WEBSITE MENU
 		echo -e ""$YS" b"$CE") Go back"
 		echo -e ""$YS"00"$CE") Main menu"
 		echo -e "Choose: "
 		read WEB
 		clear
+		# BEGIN XERXES WEBSITE HANDLER
+		if [[ "$WEB" = "12" ]]
+		then
+		        clear
+		        echo -e "=== XERXES Tool Launcher ==="
+		        read -p "Enter website/IP: " target
+		        read -p "Enter port: " port
+		        echo -e "Running Xerxes: ./moud $target $port"
+		        cd /home/moupi/MOUD && ./moud "$target" "$port"
+		        echo ""
+		        read -p "Press [Enter] to return to menu..."
+		        continue
+		fi
+		# END XERXES WEBSITE HANDLER
 		if [[ "$WEB" = 1 ]]
 		then
 			if [[ -f /usr/bin/sqlmap ]]
@@ -8600,7 +8971,18 @@ function website_tools
 					continue
 				fi
 			fi
-		elif [[ "$WEB" = 10 ]]
+		elif [[ "$WEB" = 9 ]]
+                then
+                        if command -v burpsuitepro-wrapper >/dev/null 2>&1
+                        then
+                                burpsuitepro-wrapper
+                                continue
+                        else
+                                echo -e ""$RS"BurpSuitePro wrapper is not installed."$CE""
+                                echo -e "$PAKTC"
+                                $READAK
+                        fi
+                elif [[ "$WEB" = 10 ]]
 		then
 			if [[ -d /root/datasploit ]]
 			then
@@ -8703,6 +9085,7 @@ do
 	if [[ -d /root/patator ]]
 	then
 		echo -e ""$YS" 7"$CE") Patator          Bruteforcer"
+		printf " 8) %-16s %s\n" "Awesome Design" "DESIGN.md design-system collection"  # AWESOME DESIGN MD MENU
 	else
 		echo -e ""$RS" 7"$CE") "$RS"Patator"$CE"          Bruteforcer"
 	fi
@@ -8710,6 +9093,15 @@ do
 	echo -e ""$YS" 0"$CE") EXIT"
 	echo -e "Choose: "
 	read -e OTHERT
+
+	# BEGIN AWESOME DESIGN MD HANDLER
+	if [[ "${OTHERT}" == "8" ]]
+	then
+	    /usr/local/bin/awesome-design-md
+	    other_tools
+	    return
+	fi
+	# END AWESOME DESIGN MD HANDLER
 	clear
 	if [[ "$OTHERT" = 1 ]]
 	then
@@ -9267,7 +9659,13 @@ function ai_security
                 echo
                 echo -e ""$BS"---------------- AI SECURITY ----------------"$CE""
                 echo
-                echo -e "  "$YS"1"$CE") MouPentester - AI-powered penetration testing assistant"
+                printf "%b%3s%b) %-13s - %s\n" "$YS" "1" "$CE" "MouPentester" "AI-powered penetration testing assistant"
+                # BEGIN FLOWSINT AI SECURITY MENU
+                printf "%b%3s%b) %-13s - %s\n" "$YS" "2" "$CE" "Flowsint" "Visual graph-based OSINT investigations"
+                # END FLOWSINT AI SECURITY MENU
+                # BEGIN ARTEX AI SECURITY MENU
+                printf "%b%3s%b) %-13s - %s\n" "$YS" "3" "$CE" "MORTEX" "Autonomous AI penetration testing"
+                # END ARTEX AI SECURITY MENU
                 echo
                 echo -e "  "$YS"b"$CE") Go back"
                 echo -e "  "$YS"0"$CE") Exit"
@@ -9275,6 +9673,20 @@ function ai_security
                 echo -n "  Choose: "
 
                 read -r AI_CHOICE
+                # BEGIN FLOWSINT AI SECURITY HANDLER
+                if [[ "${AI_CHOICE}" = "2" ]]
+                then
+                        /usr/local/bin/mscript-flowsint
+                        continue
+                fi
+                # END FLOWSINT AI SECURITY HANDLER
+                # BEGIN ARTEX AI SECURITY HANDLER
+                if [[ "${AI_CHOICE}" = "3" ]]
+                then
+                        /usr/local/bin/mscript-mortex
+                        continue
+                fi
+                # END ARTEX AI SECURITY HANDLER
 
                 case "$AI_CHOICE" in
                         1)
@@ -12647,6 +13059,11 @@ then
 			sleep 2
 		fi
 #-------------
+  elif [[ "$YORNAA" = "23" ]]
+  then
+          # CODEX_EMAIL_TEST_23
+          BACKL="1"
+          sudo -u "${SUDO_USER:-moupi}" bash /bin/mscript/email-test-23.sh
 	elif [[ "$YORNAA" = "15" ]]
 	then
 		BACKL="1"
