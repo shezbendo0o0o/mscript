@@ -7,7 +7,7 @@ IAGREE_FILE="${MSCRIPT_STATE_DIR}/IAGREE.txt"
 
 
 # set -x
-VERSION=$(cat /bin/mscript/version.txt 2>/dev/null || echo "2.1.35")
+VERSION=$(cat /usr/bin/mscript/version.txt 2>/dev/null || echo "UNKNOWN")
 #Number of tools with keyboard shortcut support
 HOWMANYTOOLS=53
 BACKL="0"
@@ -9467,115 +9467,56 @@ function metasploit_menu
 }
 function update_mscript
 {
-	echo -e "Checking for updates..."
-	TESTINTERNETCONNECTION=$(curl -s checkip.dyndns.org | sed -e 's/.*Current IP Address: //' -e 's/<.*$//')
-	if [[ "$TESTINTERNETCONNECTION" != "" ]]
-	then
-		VER=$(timeout -s SIGTERM 20 curl "https://raw.githubusercontent.com/shezbendo0o0o/mscript/master/version.txt" 2>/dev/null)
-		if [[ "$VERSION" != "$VER" ]]
-		then
-			clear
-			echo -e "There is an update available."
-			echo -e "Current version: $VERSION"
-			echo -e "Updated version: $VER"
-			echo -e "$PAKTC"
-			$READAK
-			clear
-			echo -e "Do you want to update?"$YNONLY": "
-			read UPDATEYN
-			if [[ "$UPDATEYN" = "y" ]]
-			then
-				clear
-				#~ echo -e "Making new directory for the old mscript (will pass it to /root/mscriptold)"
-				sleep 1
-				if [[ -d /root/mscriptold ]]
-				then
-					rm -r /root/mscriptold
-				fi
-				mkdir /root/mscriptold
-				echo -e ""
-				#~ echo -e "Moving mscript to mscriptold"
-				sleep 1
-				mv "$LPATH" /root/mscriptold
-				#~ echo -e "Cloning the latest github version to new "$LPATH""
-				sleep 1
-				cd
-				git clone https://github.com/shezbendo0o0o/mscript.git
-				cd "$LPATH"
-				chmod +x install.sh
-				clear
-				sleep 1
-				if [[ -f /root/mscriptold/mscript/IAGREE.txt ]]
-				then
-					cp /root/mscriptold/mscript/IAGREE.txt "$LPATH"
-				fi
-				if [[ -d /root/mscriptold/mscript/ks ]]
-				then
-					echo -e "Copying your shortcuts"
-					cp -r /root/mscriptold/mscript/ks "$LPATH"
-					echo -e "Done."
-					sleep 0.2
-				fi
-				if [[ -d /root/mscriptold/mscript/settings ]]
-				then
-					echo -e "Copying your settings"
-					cp -r /root/mscriptold/mscript/settings "$LPATH"
-					echo -e "Done."
-					sleep 0.2
-				fi
-				if [[ -f /root/mscriptold/mscript/wlanmon.txt ]]
-				then
-					echo -e "Copying your interfaces"
-					cp /root/mscriptold/mscript/wlanmon.txt "$LPATH"
-					echo -e "Done."
-					sleep 0.2
-				fi
-				echo -e ""
-				if [[ -f /root/mscriptold/mscript/wlan.txt ]]
-				then
-					cp /root/mscriptold/mscript/wlan.txt "$LPATH"
-					echo -e "Done."
-					sleep 0.2
-					clear
-				fi
-				echo -e "$PAKTC"
-				$READAK
-				cd "$LPATH"
-				gnome-terminal -e ./install.sh
-				clear 
-				sleep 1
-				rm -rf /root/mscriptold
-				echo -e "Exiting..."
-				sleep 1
-				kill -9 $PPID
-			else 
-				clear
-				echo -e "You didnt select "y" so you go back..."
-				sleep 3
-				exec bash "$0"
-			fi
-		else
-			echo -e "There is no update available"
-			sleep 1
-			echo -e "Installed version: $VERSION"
-			sleep 1
-			echo -e "Github version:    $VER"
-			sleep 1
-			echo -e "$PAKTGB"
-			$READAK	
-			exec bash "$0"
-		fi
-	else
-		clear
-		echo -e "There is no connection."
-		sleep 1
-		echo -e "Maybe you should type 'stop' in the main manu to gain internet access again"
-		echo -e ""
-		echo -e "$PAKTGB"
-		$READAK
-		exec bash "$0"
-	fi	
+    local VERSION_URL="https://raw.githubusercontent.com/shezbendo0o0o/mscript/master/version.txt"
+    local VERSION_FILE="/usr/bin/mscript/version.txt"
+    local CURRENT_VERSION
+    local LATEST_VERSION
+
+    clear
+    echo "========================================"
+    echo "        MOU SCRIPT - UPDATE"
+    echo "========================================"
+    echo
+    echo "[*] Checking GitHub for updates..."
+
+    if ! CURRENT_VERSION=$(cat "$VERSION_FILE"); then
+        echo "[ERROR] Cannot read installed version."
+
+    elif ! LATEST_VERSION=$(curl -fsSL \
+        --connect-timeout 10 \
+        --max-time 30 \
+        "$VERSION_URL"); then
+
+        echo "[ERROR] Cannot retrieve GitHub version."
+
+    elif [[ ! "$CURRENT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ||
+            ! "$LATEST_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+
+        echo "[ERROR] Invalid version format."
+
+    else
+        echo
+        echo "Installed version : v$CURRENT_VERSION"
+        echo "GitHub version    : v$LATEST_VERSION"
+        echo
+
+        if dpkg --compare-versions "$CURRENT_VERSION" lt "$LATEST_VERSION"; then
+            echo "[+] New version available!"
+            echo "[+] Release: v$LATEST_VERSION"
+            echo "[*] Automatic installation is disabled."
+        elif [[ "$CURRENT_VERSION" == "$LATEST_VERSION" ]]; then
+            echo "[OK] You are running the latest version."
+        else
+            echo "[!] Local version is newer than GitHub."
+        fi
+    fi
+
+    echo
+    read -r -p "Press Enter to return..."
+    clear
+    return 0
 }
+
 function hidden_shortcuts
 {
 	clear
